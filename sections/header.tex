@@ -1,0 +1,44 @@
+% !TEX root = ../Ahmed_Issawi_CV.tex
+% Name, title and contact info.
+% Each CV version can set (before \input{sections/header}):
+%   \renewcommand{\cvtitle}{...}          the line under the name
+%   \renewcommand{\cvavailability}{...}   optional highlighted line (empty = hidden)
+% Photo: shown only if \showphototrue AND assets/profile.png exists.
+
+\newcommand{\cvname}{Ahmed Issawi}
+\newcommand{\cvphoneA}{\iPhone~+972 597 523 111}
+\newcommand{\cvphoneB}{\iPhone~+972 597 523 110}
+\newcommand{\cvemail}{\iMail~\href{mailto:ahmedf.issawi@gmail.com}{ahmedf.issawi@gmail.com}}
+\newcommand{\cvlinkedin}{\iLinkedin~\href{https://www.linkedin.com/in/ahmedalissawi/}{ahmedalissawi}}
+\newcommand{\cvgithub}{\iGithub~\href{https://github.com/ahmedissawi}{ahmedissawi}}
+
+\newcommand{\cvavailabilityline}{%
+  \ifx\cvavailability\empty\else
+    \\[6pt]{\bfseries\color{accent}\cvavailability}%
+  \fi}
+
+\ifshowphoto
+  \IfFileExists{assets/profile.png}{}{\showphotofalse}
+\fi
+
+\ifshowphoto
+  \noindent
+  \begin{minipage}[c]{0.16\linewidth}
+    \includegraphics[width=\linewidth]{assets/profile.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.81\linewidth}\raggedright
+    {\Huge\bfseries \cvname}\\[4pt]
+    {\itshape \cvtitle}\\[8pt]
+    {\small \cvphoneA \quad \cvphoneB\\[2pt]
+     \cvemail \quad \cvlinkedin \quad \cvgithub}%
+    \cvavailabilityline
+  \end{minipage}\par
+\else
+  \begin{center}
+    {\Huge\bfseries \cvname}\\[4pt]
+    {\large\itshape \cvtitle}\\[8pt]
+    \cvphoneA \quad \cvphoneB \quad \cvemail\\[2pt]
+    \cvlinkedin \quad \cvgithub%
+    \cvavailabilityline
+  \end{center}
+\fi

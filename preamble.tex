@@ -1,0 +1,65 @@
+% !TEX root = Ahmed_Issawi_CV.tex
+% Packages, fonts, colors and custom commands (\job, \project, \ar)
+
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Fonts ----------
+% Latin Modern Sans loaded by file name, so XeLaTeX finds it on macOS too
+\setmainfont{lmsans10-regular.otf}[
+  Ligatures=TeX,
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf]
+% Arabic words (Geeza Pro ships with macOS; Amiri ships with MacTeX)
+\TeXXeTstate=1
+\IfFontExistsTF{Geeza Pro}
+  {\newfontfamily\arabicfont{Geeza Pro}[Script=Arabic]}
+  {\IfFontExistsTF{Amiri}
+     {\newfontfamily\arabicfont{Amiri}[Script=Arabic]}
+     {\newfontfamily\arabicfont{DejaVu Sans}[Script=Arabic]}}
+\newcommand{\ar}[1]{{\arabicfont\beginR #1\endR}}
+
+% ---------- Icons (fontawesome5 is included in MacTeX) ----------
+\IfFileExists{fontawesome5.sty}
+  {\usepackage{fontawesome5}
+   \newcommand{\iPhone}{\faPhone*}
+   \newcommand{\iMail}{\faEnvelope}
+   \newcommand{\iLinkedin}{\faLinkedin}
+   \newcommand{\iGithub}{\faGithub}}
+  {\newcommand{\iPhone}{Tel:}
+   \newcommand{\iMail}{Email:}
+   \newcommand{\iLinkedin}{in}
+   \newcommand{\iGithub}{GitHub:}}
+
+% ---------- Style ----------
+\definecolor{accent}{HTML}{1F4E79}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=1pt, topsep=3pt, label=\textbullet}
+
+% \job{Title}{Company / type}{Dates}
+% (if the line is too long, the dates move to the next line, right-aligned)
+\newcommand{\job}[3]{%
+  {\textbf{#1} --- #2\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak
+   \hfill\mbox{\textit{#3}}\parfillskip=0pt\par}\nobreak}
+
+% \project{Name}{App Store link}
+\newcommand{\project}[2]{%
+  \textbf{#1} \hfill \href{#2}{\color{accent}[View on App Store]}\par\nobreak}
+
+% ---------- Per-version settings (defaults; override in each CV file) ----------
+\newif\ifshowphoto
+\showphotofalse
+\newcommand{\cvtitle}{Mobile Solutions Architect \textbar{} Transforming Business Goals into Seamless iOS Experiences}
+\newcommand{\cvavailability}{}

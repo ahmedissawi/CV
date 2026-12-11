@@ -1,0 +1,42 @@
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "XeLaTeX (latexmk)",
+      "tools": [
+        "latexmk-xelatex"
+      ]
+    },
+    {
+      "name": "Build ALL CV versions",
+      "tools": [
+        "latexmk-all"
+      ]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-xelatex",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "latexmk-all",
+      "command": "sh",
+      "args": [
+        "-c",
+        "latexmk -xelatex -synctex=1 -interaction=nonstopmode Ahmed_Issawi_CV*.tex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

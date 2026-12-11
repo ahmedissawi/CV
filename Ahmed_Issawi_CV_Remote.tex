@@ -1,0 +1,28 @@
+% !TEX program = xelatex
+% =============================================================
+%  Ahmed Issawi — CV (Remote / Freelance)
+%  Build: Cmd+S in VS Code, or:  latexmk -xelatex Ahmed_Issawi_CV_Remote.tex
+% =============================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+% ---- Options for this version ----
+\showphotofalse
+\renewcommand{\cvtitle}{iOS Engineer \textbar{} Swift \& SwiftUI \textbar{} End-to-End App Delivery}
+\renewcommand{\cvavailability}{Available for remote \& freelance work}
+
+\begin{document}
+
+\input{sections/header}
+\input{sections/summary/remote}
+\input{sections/skills/remote}
+\input{sections/projects}        % shipped apps first: what clients look at
+\input{sections/experience}
+\input{sections/links}
+\input{sections/education}
+\input{sections/languages}
+
+\vfill
+{\footnotesize\color{gray} Last Update: June 2025}
+
+\end{document}
